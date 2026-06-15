@@ -1,0 +1,458 @@
+
+<style>
+* { box-sizing: border-box; }
+.wrap { padding: 1.5rem 0; font-family: var(--font-sans); }
+
+.stage-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+  margin: 1.25rem 0 8px;
+  padding-left: 4px;
+}
+.stage-label:first-child { margin-top: 0; }
+
+.tl {
+  display: flex;
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.tl-b {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 10px 6px;
+  text-align: center;
+  border-right: 0.5px solid var(--color-border-tertiary);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.tl-b:last-child { border-right: none; }
+.tl-b:hover { opacity: 0.82; }
+.tl-d { font-size: 12px; font-weight: 500; }
+.tl-l { font-size: 11px; margin-top: 2px; }
+
+.sec { margin-bottom: 8px; }
+.head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  background: var(--color-background-primary);
+  user-select: none;
+  transition: border-color 0.15s;
+}
+.head:hover { border-color: var(--color-border-secondary); }
+.sec.open .head {
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+  border-bottom-color: transparent;
+}
+.bg {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 500;
+  flex-shrink: 0;
+}
+.tt { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin: 0; flex: 1; }
+.mt { font-size: 12px; color: var(--color-text-secondary); margin-left: auto; white-space: nowrap; }
+.chv { color: var(--color-text-tertiary); font-size: 15px; transition: transform 0.2s; }
+.sec.open .chv { transform: rotate(180deg); }
+
+.body {
+  display: none;
+  border: 0.5px solid var(--color-border-tertiary);
+  border-top: none;
+  border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+  padding: 12px 14px 14px;
+  background: var(--color-background-primary);
+}
+.sec.open .body { display: block; }
+
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.it {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 9px 11px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+.dt { width: 5px; height: 5px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+
+.box {
+  margin-top: 9px;
+  padding: 10px 12px;
+  border-radius: var(--border-radius-md);
+  border-left: 2px solid;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.algo-card {
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  font-size: 12px;
+}
+.algo-title {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+.algo-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.algo-step {
+  padding: 5px 10px;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.algo-arr {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.tag-i { background: #EEEDFE; color: #3C3489; }
+.tag-d { background: #E1F5EE; color: #085041; }
+.tag-p { background: #FAEEDA; color: #633806; }
+.tag-w { background: #FAECE7; color: #712B13; }
+</style>
+
+<div class="wrap">
+
+<div class="tl">
+  <div class="tl-b" style="background:#EEEDFE; flex:32" onclick="t(0)">
+    <span class="tl-d" style="color:#3C3489">≈30 мин</span>
+    <span class="tl-l" style="color:#534AB7">установка + теория</span>
+  </div>
+  <div class="tl-b" style="background:#FAEEDA; flex:50" onclick="t(0)">
+    <span class="tl-d" style="color:#633806">≈50 мин</span>
+    <span class="tl-l" style="color:#854F0B">практика</span>
+  </div>
+  <div class="tl-b" style="background:#E1F5EE; flex:10" onclick="t(0)">
+    <span class="tl-d" style="color:#085041">≈10 мин</span>
+    <span class="tl-l" style="color:#0F6E56">закрытие</span>
+  </div>
+</div>
+
+<div class="stage-label">Этап 1 — установка и теория</div>
+
+<div class="sec" id="s0">
+  <div class="head" onclick="t(0)">
+    <div class="bg" style="background:#EEEDFE; color:#3C3489">1</div>
+    <p class="tt">Вау-эффект</p>
+    <span class="mt">5 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Открыть готовый проект — майский календарь или другой яркий артефакт. Не объяснять как делала. Просто показать что это работает и выглядит</span>
+        <span class="tag tag-i">демо</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Сказать одну фразу: «всё это я сделала не написав ни строки кода руками». Дать секундную паузу — пусть осядет</span>
+        <span class="tag tag-i">якорь</span>
+      </li>
+    </ul>
+    <div class="box" style="background:#EEEDFE; border-color:#7F77DD; color:#3C3489">
+      <strong style="font-weight:500">Интерактив — «угадай как».</strong> Спроси зал: «как думаете, сколько часов я потратила?» Соберите 2–3 версии вслух. Потом скажи реальную цифру (обычно меньше чем все думают). Это и есть вау.
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="s1">
+  <div class="head" onclick="t(1)">
+    <div class="bg" style="background:#EEEDFE; color:#3C3489">2</div>
+    <p class="tt">Синхронизация</p>
+    <span class="mt">5 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Понять зал: кто уже пробовал писать с AI? Кто слышал но не пробовал? Кто впервые слышит про вайбкодинг?</span>
+        <span class="tag tag-i">опрос</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Зафиксировать цель: что они должны уметь к концу. «Сделать свой маленький рабочий артефакт от и до» — не больше, не меньше</span>
+        <span class="tag tag-i">контракт</span>
+      </li>
+    </ul>
+    <div class="box" style="background:#EEEDFE; border-color:#7F77DD; color:#3C3489">
+      <strong style="font-weight:500">Интерактив — «руки вверх».</strong> Три вопроса с поднятием рук подряд: пробовали / слышали / впервые. Быстро, без комментариев. Помогает тебе откалибровать сложность и помогает залу увидеть что они не одни.
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="s2">
+  <div class="head" onclick="t(2)">
+    <div class="bg" style="background:#EEEDFE; color:#3C3489">3</div>
+    <p class="tt">Ломаем установку «это сложно»</p>
+    <span class="mt">5 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>На примере простой задачи (сайт-здоровалка, страничка с одной кнопкой) показать традиционный путь: HTML, CSS, JS, файлы, редактор. 2 минуты. Не вглубь — для контраста</span>
+        <span class="tag tag-i">контраст</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Сказать: «теперь смотрите как это же делается с AI». Сделать ту же страничку через Claude за 30 секунд. Эффект бьёт в десятку</span>
+        <span class="tag tag-i">демо</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec" id="s3">
+  <div class="head" onclick="t(3)">
+    <div class="bg" style="background:#EEEDFE; color:#3C3489">4</div>
+    <p class="tt">AI — это исполнитель, им надо управлять</p>
+    <span class="mt">7 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Метафора Равшана и Джамшута (или другая близкая): AI — это очень способный исполнитель который сделает ровно то что ты попросила. Скажешь «сделай красиво» — получишь то что он считает красивым. Скажешь «сделай кнопку синей в правом верхнем углу» — получишь именно это</span>
+        <span class="tag tag-i">метафора</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Главный вывод: качество результата = качество твоего запроса. Это не магия, это коммуникация</span>
+        <span class="tag tag-i">тезис</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Тизер модуля по промтингу — короткая отсылка: «отдельно учим как формулировать запросы, сейчас даём базовую схему которая работает в 80% случаев»</span>
+        <span class="tag tag-i">мост</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec" id="s4">
+  <div class="head" onclick="t(4)">
+    <div class="bg" style="background:#EEEDFE; color:#3C3489">5</div>
+    <p class="tt">Алгоритм вайбкодинга</p>
+    <span class="mt">10 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#7F77DD"></div>
+        <span>Дать схему-шпаргалку (визуально на экране и потом в раздатке). Это основа всей практики дальше</span>
+        <span class="tag tag-i">схема</span>
+      </li>
+    </ul>
+    <div class="algo-card">
+      <div class="algo-title">Универсальный алгоритм</div>
+      <div class="algo-flow">
+        <div class="algo-step">опиши</div>
+        <span class="algo-arr">→</span>
+        <div class="algo-step">попроси план</div>
+        <span class="algo-arr">→</span>
+        <div class="algo-step">маленькими кусками</div>
+        <span class="algo-arr">→</span>
+        <div class="algo-step">проверь</div>
+        <span class="algo-arr">→</span>
+        <div class="algo-step">опиши проблему</div>
+        <span class="algo-arr">→</span>
+        <div class="algo-step">исправь</div>
+        <span class="algo-arr">→</span>
+        <div class="algo-step">улучшай</div>
+      </div>
+    </div>
+    <div class="box" style="background:#EEEDFE; border-color:#7F77DD; color:#3C3489">
+      Важный нюанс: про визуал на этом этапе говорим отдельно. Сначала функционал на дефолтных стилях, потом красивости. Иначе участники застрянут на «не нравится шрифт» в первые 5 минут.
+    </div>
+  </div>
+</div>
+
+<div class="stage-label">Этап 2 — практика по алгоритму</div>
+
+<div class="sec" id="s5">
+  <div class="head" onclick="t(5)">
+    <div class="bg" style="background:#FAEEDA; color:#633806">6</div>
+    <p class="tt">Шаг 1 — описание результата + план</p>
+    <span class="mt">10 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Каждый формулирует одной фразой что он делает. Якорные идеи на слайде: тест «кто ты из…», мини-квиз, гадалка, генератор</span>
+        <span class="tag tag-p">практика</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Просим AI разбить задачу на шаги. Используем шаблон «помоги мне спланировать [идея], разбей на простые шаги для новичка». Получаем план — это будет наша карта</span>
+        <span class="tag tag-p">практика</span>
+      </li>
+    </ul>
+    <div class="box" style="background:#FAEEDA; border-color:#BA7517; color:#633806">
+      <strong style="font-weight:500">Интерактив — «покажи мне свой план».</strong> 2 минуты — пары обмениваются планами, смотрят что AI выдал друг другу. Часто видят что у соседа план интереснее и адаптируют. Это лучше любого образцового слайда.
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="s6">
+  <div class="head" onclick="t(6)">
+    <div class="bg" style="background:#FAEEDA; color:#633806">7</div>
+    <p class="tt">Шаг 2 — маленькие куски + проверка</p>
+    <span class="mt">25 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Берём первый пункт плана. Просим AI сделать только его. Запускаем, смотрим. Не идём дальше пока не работает</span>
+        <span class="tag tag-p">правило</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Шаблон правок: «оставь всё как есть, но измени [одно конкретное]». Никаких «переделай покрасивее»</span>
+        <span class="tag tag-p">шаблон</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Когда первый кусок работает — переходим ко второму. Накапливаем по чуть-чуть</span>
+        <span class="tag tag-p">ритм</span>
+      </li>
+    </ul>
+    <div class="box" style="background:#FAEEDA; border-color:#BA7517; color:#633806">
+      <strong style="font-weight:500">Интерактив — «стена застревания».</strong> Общий чат или стикеры на доске. Кто застрял — пишет одной строкой что не работает. Ты или другие участники отвечают. Снимает стеснение «у меня хуже всех».
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="s7">
+  <div class="head" onclick="t(7)">
+    <div class="bg" style="background:#FAEEDA; color:#633806">8</div>
+    <p class="tt">Шаг 3 — типовые баги и как их чинить</p>
+    <span class="mt">5 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Не пытаться понять ошибку самой — скопировать целиком в AI и попросить объяснить простыми словами и починить</span>
+        <span class="tag tag-p">правило</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Если AI ходит по кругу и ничего не помогает — сохранить рабочую версию, начать новый чат, дать ему контекст и проблему заново</span>
+        <span class="tag tag-p">правило</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Показать 2–3 реальных бага из своей практики и как ты их решала. Снимает страх «у меня сейчас всё сломается»</span>
+        <span class="tag tag-p">демо</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec" id="s8">
+  <div class="head" onclick="t(8)">
+    <div class="bg" style="background:#FAEEDA; color:#633806">9</div>
+    <p class="tt">Шаг 4 — кастомизация и контент</p>
+    <span class="mt">10 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Функционал работает — теперь добавляем «душу». Свои тексты, шутки, отсылки, картинки</span>
+        <span class="tag tag-p">содержание</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>Визуал — точечно. «Сделай шрифт побольше», «поменяй цвет на пастельный розовый». Без масштабных «переделай дизайн»</span>
+        <span class="tag tag-p">визуал</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#BA7517"></div>
+        <span>По желанию — заливаем на GitHub Pages или Тильду. Показать на одном примере, дальше каждый сам или после</span>
+        <span class="tag tag-p">публикация</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="stage-label">Закрытие</div>
+
+<div class="sec" id="s9">
+  <div class="head" onclick="t(9)">
+    <div class="bg" style="background:#E1F5EE; color:#085041">10</div>
+    <p class="tt">Подведение итогов + ОС</p>
+    <span class="mt">10 мин</span>
+    <i class="ti ti-chevron-down chv" aria-hidden="true"></i>
+  </div>
+  <div class="body">
+    <ul class="items">
+      <li class="it">
+        <div class="dt" style="background:#1D9E75"></div>
+        <span>Быстрый шоукейс — кто хочет, показывает свой результат. Не обязаловка. 30 секунд на проект</span>
+        <span class="tag tag-d">шоукейс</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#1D9E75"></div>
+        <span>Вернуться к алгоритму на слайде — «вот вы только что прошли все шаги». Закрепить схему как мышцу, а не как абстракцию</span>
+        <span class="tag tag-d">закрепление</span>
+      </li>
+      <li class="it">
+        <div class="dt" style="background:#1D9E75"></div>
+        <span>Ссылка на сбор ОС — qr-код или короткая ссылка прямо на слайде. Пока эмоция жива</span>
+        <span class="tag tag-d">обратная связь</span>
+      </li>
+    </ul>
+    <div class="box" style="background:#E1F5EE; border-color:#1D9E75; color:#085041">
+      <strong style="font-weight:500">Интерактив — «что было главным инсайтом».</strong> Каждый одной фразой в общий чат перед уходом. Не оценка воркшопа — а свой главный вынос. Это и для тебя ценный сигнал, и для участников способ зафиксировать опыт.
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function t(i) { document.getElementById('s' + i).classList.toggle('open'); }
+</script>
